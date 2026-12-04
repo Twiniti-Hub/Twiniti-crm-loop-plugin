@@ -4,10 +4,10 @@ Twiniti Loop is an open-source, agent-friendly marketing CRM: contacts, segments
 
 Grok Bot plugin for Twiniti Loop — agent CRM over MCP (contacts, segments, campaign drafts).
 
-This plugin wraps the **existing** Twiniti Loop CRM MCP (Streamable HTTP). It does not rebuild or proxy the MCP server. The package uses the `.cursor-plugin` marketplace bundle format that Grok Bot installs.
+This plugin wraps the **existing** Twiniti Loop CRM MCP (Streamable HTTP). It connects through the Twiniti MCP gateway (`https://loop-mcp.twiniti.ai/mcp`), which routes to the regional Loop MCP and namespaces tools as `loop.<tool>`. The package uses the `.cursor-plugin` marketplace bundle format that Grok Bot installs.
 
 - Plugin id: `twiniti-loop`
-- Version: `0.1.2`
+- Version: `0.2.0`
 - License: [MIT](LICENSE-MIT) OR [Apache-2.0](LICENSE-APACHE) (your choice). See [LICENSE](LICENSE).
 - Docs / product: [https://loop.eu.twiniti.ai](https://loop.eu.twiniti.ai)
 - Connection guide: [Twiniti-crm `docs/AGENT_CONNECTION.md`](https://github.com/Twiniti-Hub/Twiniti-crm/blob/development/docs/AGENT_CONNECTION.md)
@@ -28,17 +28,18 @@ Install **Twiniti Loop** from the Grok Bot marketplace, then open **Plugins** in
 
 | Variable | Default | Notes |
 | --- | --- | --- |
-| `LOOP_MCP_URL` | `https://loop.eu.twiniti.ai/mcp` | Also `https://loop.us.twiniti.ai/mcp`, `https://loop.uk.twiniti.ai/mcp`, or `http://localhost:4000/mcp` for local API |
-| `LOOP_AGENT_TOKEN` | *(secret)* | Create an agent on the Loop workspace **Agents** page. Token is shown once. Prefix `twiniti_agent_` |
+| `LOOP_GATEWAY_TOKEN` | *(secret)* | Twiniti MCP gateway bearer, sent as `Authorization: Bearer …` |
+| `LOOP_AGENT_TOKEN` | *(secret)* | Create an agent on the Loop workspace **Agents** page. Token is shown once. Prefix `twiniti_agent_`. Sent as `X-Twiniti-Backend-Loop: Bearer …` |
+| `LOOP_REGION` | `eu` | `us`, `eu`, or `uk`. Sent as `X-Twiniti-Region` |
 
 Never commit tokens, Neon URLs, or Hexclave server keys.
 
 ## Smoke test
 
 1. Confirm MCP tools load (`tools/list`).
-2. Call `list_segments` or `search_contacts` with a short query.
+2. Call `loop.list_segments` or `loop.search_contacts` with a short query.
 
-Expected tools include: `search_contacts`, `get_contact`, `create_contact`, `upsert_contact`, `update_contact`, `get_contact_timeline`, `list_segments`, `get_segment`, `estimate_segment_size`, `create_campaign_draft`, `get_campaign_status`.
+Expected tools include: `loop.search_contacts`, `loop.get_contact`, `loop.create_contact`, `loop.upsert_contact`, `loop.update_contact`, `loop.get_contact_timeline`, `loop.list_segments`, `loop.get_segment`, `loop.estimate_segment_size`, `loop.create_campaign_draft`, `loop.get_campaign_status`.
 
 ## Known issue (Cloudflare 1010)
 

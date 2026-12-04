@@ -1,8 +1,8 @@
 {
   "name": "twiniti-loop",
   "displayName": "Twiniti Loop",
-  "version": "0.1.2",
-  "description": "Connect Grok Bot to Twiniti Loop, the agent-friendly marketing CRM. Search and update contacts, work segments, and create campaign drafts over Loop\u2019s Streamable HTTP MCP. Bring your regional endpoint and agent token \u2014 no secrets in the repo.",
+  "version": "0.2.0",
+  "description": "Connect Grok Bot to Twiniti Loop, the agent-friendly marketing CRM. Search and update contacts, work segments, and create campaign drafts over Loop\u2019s Streamable HTTP MCP. Connects through the Twiniti MCP gateway; bring your gateway token, agent token, and region \u2014 no secrets in the repo.",
   "author": {
     "name": "Twiniti"
   },
@@ -22,11 +22,16 @@
   "variables": {
     "type": "object",
     "properties": {
-      "LOOP_MCP_URL": {
+      "LOOP_GATEWAY_TOKEN": {
         "type": "string",
-        "title": "Loop MCP URL",
-        "description": "Regional Streamable HTTP MCP endpoint. EU default; use loop.us.twiniti.ai/mcp or loop.uk.twiniti.ai/mcp for those workspaces, or http://localhost:4000/mcp for local API.",
-        "default": "https://loop.eu.twiniti.ai/mcp"
+        "title": "Twiniti MCP gateway token (secret)",
+        "description": "Secret. Bearer token for the Twiniti MCP gateway at loop-mcp.twiniti.ai, issued by Twiniti. Never commit, paste in chat, or put in tickets."
+      },
+      "LOOP_REGION": {
+        "type": "string",
+        "title": "Loop region",
+        "description": "Workspace data region: us, eu, or uk. Sent as X-Twiniti-Region so the gateway routes to the matching regional Loop MCP.",
+        "default": "eu"
       },
       "LOOP_AGENT_TOKEN": {
         "type": "string",
@@ -35,8 +40,9 @@
       }
     },
     "required": [
-      "LOOP_MCP_URL",
-      "LOOP_AGENT_TOKEN"
+      "LOOP_GATEWAY_TOKEN",
+      "LOOP_AGENT_TOKEN",
+      "LOOP_REGION"
     ]
   },
   "license": "MIT OR Apache-2.0",
