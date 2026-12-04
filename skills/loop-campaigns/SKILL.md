@@ -7,11 +7,11 @@ description: Use when listing Loop segments, estimating size, creating a campaig
 
 Prefer these MCP tools first:
 
-- `list_segments`
-- `get_segment`
-- `estimate_segment_size`
-- `create_campaign_draft`
-- `get_campaign_status`
+- `loop.list_segments`
+- `loop.get_segment`
+- `loop.estimate_segment_size`
+- `loop.create_campaign_draft`
+- `loop.get_campaign_status`
 
 Campaign **send** is not an MCP tool yet. Stop at draft / status. Do not invent a send call.
 

@@ -7,12 +7,12 @@ description: Use when searching, reading, creating, upserting, or updating Twini
 
 Prefer these MCP tools first:
 
-- `search_contacts`
-- `get_contact`
-- `create_contact`
-- `upsert_contact`
-- `update_contact`
-- `get_contact_timeline`
+- `loop.search_contacts`
+- `loop.get_contact`
+- `loop.create_contact`
+- `loop.upsert_contact`
+- `loop.update_contact`
+- `loop.get_contact_timeline`
 
 The credential is org- and region-bound. Do not send workspace-id headers. Do not query Neon. Do not paste tokens.
 
