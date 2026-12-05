@@ -14,6 +14,6 @@ Prefer these MCP tools first:
 - `loop.update_contact`
 - `loop.get_contact_timeline`
 
-The credential is org- and region-bound. Do not send workspace-id headers. Do not query Neon. Do not paste tokens.
+The gateway routes to your region automatically from your agent token. Do not send workspace-id or region headers. Do not query Neon. Do not paste tokens.
 
 Board/kanban views are user-only in this release.
