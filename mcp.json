@@ -1,9 +1,11 @@
 {
   "mcpServers": {
     "twiniti-loop": {
-      "url": "${LOOP_MCP_URL}",
+      "url": "https://loop-mcp.twiniti.ai/mcp",
       "headers": {
-        "Authorization": "Bearer ${LOOP_AGENT_TOKEN}",
+        "Authorization": "Bearer ${LOOP_GATEWAY_TOKEN}",
+        "X-Twiniti-Backend-Loop": "Bearer ${LOOP_AGENT_TOKEN}",
+        "X-Twiniti-Region": "${LOOP_REGION}",
         "Content-Type": "application/json",
         "Accept": "application/json, text/event-stream",
         "MCP-Protocol-Version": "2025-06-18"
