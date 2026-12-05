@@ -7,7 +7,7 @@ Grok Bot plugin for Twiniti Loop — agent CRM over MCP (contacts, segments, cam
 This plugin wraps the **existing** Twiniti Loop CRM MCP (Streamable HTTP). It connects through the Twiniti MCP gateway (`https://loop-mcp.twiniti.ai/mcp`), which routes to your region automatically from your agent token and namespaces tools as `loop.<tool>`. The package uses the `.cursor-plugin` marketplace bundle format that Grok Bot installs.
 
 - Plugin id: `twiniti-loop`
-- Version: `0.2.0`
+- Version: `0.3.0`
 - License: [MIT](LICENSE-MIT) OR [Apache-2.0](LICENSE-APACHE) (your choice). See [LICENSE](LICENSE).
 - Docs / product: [https://loop.eu.twiniti.ai](https://loop.eu.twiniti.ai)
 - Connection guide: [Twiniti-crm `docs/AGENT_CONNECTION.md`](https://github.com/Twiniti-Hub/Twiniti-crm/blob/development/docs/AGENT_CONNECTION.md)
@@ -32,6 +32,8 @@ Install **Twiniti Loop** from the Grok Bot marketplace, then open **Plugins** in
 | `LOOP_AGENT_TOKEN` | *(secret)* | Create an agent on the Loop workspace **Agents** page. Token is shown once. Prefix `twiniti_agent_`. Sent as `X-Twiniti-Backend-Loop: Bearer …` |
 
 The gateway routes to your region automatically from your agent token. Do not send a region header.
+
+Upgrading from 0.2.x: delete your old LOOP_REGION value; the gateway now resolves your region from your agent token.
 
 Never commit tokens, Neon URLs, or Hexclave server keys.
 

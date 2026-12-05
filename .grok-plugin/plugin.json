@@ -1,7 +1,7 @@
 {
   "name": "twiniti-loop",
   "displayName": "Twiniti Loop",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Connect Grok Bot to Twiniti Loop, the agent-friendly marketing CRM. Search and update contacts, work segments, and create campaign drafts over Loop’s Streamable HTTP MCP. Connects through the Twiniti MCP gateway; bring your gateway token and agent token — the gateway routes to your region automatically from your agent token. No secrets in the repo.",
   "author": {
     "name": "Twiniti"
