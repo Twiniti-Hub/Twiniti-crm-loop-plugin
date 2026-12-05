@@ -1,8 +1,8 @@
 {
   "name": "twiniti-loop",
   "displayName": "Twiniti Loop",
-  "version": "0.2.0",
-  "description": "Connect Grok Bot to Twiniti Loop, the agent-friendly marketing CRM. Search and update contacts, work segments, and create campaign drafts over Loop\u2019s Streamable HTTP MCP. Connects through the Twiniti MCP gateway; bring your gateway token, agent token, and region \u2014 no secrets in the repo.",
+  "version": "0.3.0",
+  "description": "Connect Grok Bot to Twiniti Loop, the agent-friendly marketing CRM. Search and update contacts, work segments, and create campaign drafts over Loop’s Streamable HTTP MCP. Connects through the Twiniti MCP gateway; bring your gateway token and agent token — the gateway routes to your region automatically from your agent token. No secrets in the repo.",
   "author": {
     "name": "Twiniti"
   },
@@ -26,12 +26,6 @@
         "title": "Twiniti MCP gateway token (secret)",
         "description": "Secret. Bearer token for the Twiniti MCP gateway at loop-mcp.twiniti.ai, issued by Twiniti. Never commit, paste in chat, or put in tickets."
       },
-      "LOOP_REGION": {
-        "type": "string",
-        "title": "Loop region",
-        "description": "Workspace data region: us, eu, or uk. Sent as X-Twiniti-Region so the gateway routes to the matching regional Loop MCP.",
-        "default": "eu"
-      },
       "LOOP_AGENT_TOKEN": {
         "type": "string",
         "title": "Loop agent token (secret)",
@@ -40,8 +34,7 @@
     },
     "required": [
       "LOOP_GATEWAY_TOKEN",
-      "LOOP_AGENT_TOKEN",
-      "LOOP_REGION"
+      "LOOP_AGENT_TOKEN"
     ]
   },
   "license": "MIT OR Apache-2.0",
