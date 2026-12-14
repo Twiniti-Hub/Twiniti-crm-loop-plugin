@@ -10,7 +10,7 @@ The live Loop MCP is Streamable HTTP (no stdio). This plugin only wraps it.
 ## Do
 
 - Use MCP tools for contacts, segments, and campaign drafts.
-- Connect via the gateway `https://loop-mcp.twiniti.ai/mcp`. Set `LOOP_REGION` (`us` / `eu` / `uk`) to the workspace region. Tools are namespaced `loop.<tool>` (e.g. `loop.search_contacts`).
+- Connect via the gateway `https://loop-mcp.twiniti.ai/mcp`. The gateway routes to your region automatically from your agent token. Tools are namespaced `loop.<tool>` (e.g. `loop.search_contacts`).
 - Treat `tools/list` as authoritative. Do not assume a tool exists because it is listed in a prompt.
 
 ## Do not
