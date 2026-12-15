@@ -9,7 +9,7 @@ This plugin wraps the **existing** Twiniti Loop CRM MCP (Streamable HTTP). It co
 - Plugin id: `twiniti-loop`
 - Version: `0.3.0`
 - License: [MIT](LICENSE-MIT) OR [Apache-2.0](LICENSE-APACHE) (your choice). See [LICENSE](LICENSE).
-- Docs / product: [https://loop.eu.twiniti.ai](https://loop.eu.twiniti.ai)
+- Docs / product: [https://loop.twiniti.ai](https://loop.twiniti.ai)
 - Connection guide: [Twiniti-crm `docs/AGENT_CONNECTION.md`](https://github.com/Twiniti-Hub/Twiniti-crm/blob/development/docs/AGENT_CONNECTION.md)
 
 ## Install
